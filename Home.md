@@ -1,6 +1,6 @@
 Welcome to the summer-install wiki!
 
-## 请先安装好 [ubuntu 14.04.4](http://releases.ubuntu.com/14.04/)
+## 请前往并下载安装好 [ubuntu 14.04.4](http://releases.ubuntu.com/14.04/)
 
 ### 安装docker，请执行(必须最新安装)：
 ```
