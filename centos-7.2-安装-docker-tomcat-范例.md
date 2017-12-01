@@ -10,3 +10,7 @@ yum -y install apache-maven
 
 # install docker
 yum -y docker
+
+https://github.com/cn-cerc/summer-sample.git
+cd summer-sample
+mvn clean package
