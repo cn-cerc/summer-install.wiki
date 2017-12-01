@@ -10,6 +10,7 @@ yum -y install apache-maven
 
 # install docker
 yum -y docker
+service docker start
 
 https://github.com/cn-cerc/summer-sample.git
 cd summer-sample
