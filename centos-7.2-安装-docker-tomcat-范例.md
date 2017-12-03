@@ -15,7 +15,7 @@ yum -y install git
 git config --global credential.helper store
 
 # install docker
-yum -y docker
+yum -y install docker
 service docker start
 
 git clone https://github.com/cn-cerc/summer-sample.git
