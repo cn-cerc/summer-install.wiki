@@ -11,11 +11,14 @@ wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.re
 
 yum -y install apache-maven
 
+yum -y install git
+git config --global credential.helper store
+
 # install docker
 yum -y docker
 service docker start
 
-https://github.com/cn-cerc/summer-sample.git
+git clone https://github.com/cn-cerc/summer-sample.git
 cd summer-sample
 mvn clean package
 
