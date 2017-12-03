@@ -1,3 +1,5 @@
+yum update -y
+
 # install nginx
 yum -y install nginx
 
