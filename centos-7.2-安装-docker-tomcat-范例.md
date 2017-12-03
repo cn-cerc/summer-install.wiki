@@ -12,17 +12,23 @@ wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.re
 yum -y install apache-maven
 
 yum -y install git
+
 git config --global credential.helper store
 
 # install docker
+
 yum -y install docker
+
 service docker start
 
 git clone https://github.com/cn-cerc/summer-sample.git
+
 cd summer-sample
+
 mvn clean package
 
 vim /usr/share/maven/conf/settins.xml
+
 添加如下内容：
 <mirror>
 	<id>nexus</id>
