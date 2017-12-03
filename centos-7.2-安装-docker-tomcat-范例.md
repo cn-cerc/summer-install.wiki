@@ -8,6 +8,7 @@ yum -y install java-1.8.0-openjdk.x86_64
 
 # install maven
 wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+
 yum -y install apache-maven
 
 # install docker
