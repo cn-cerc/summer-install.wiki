@@ -4,7 +4,7 @@ yum update -y
 yum -y install nginx
 
 # install openjdk 1.8
-yum -y install openjdk1.8
+yum -y install java-1.8.0-openjdk.x86_64
 
 # install maven
 wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
