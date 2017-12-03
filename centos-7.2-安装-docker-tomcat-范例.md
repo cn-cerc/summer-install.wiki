@@ -23,9 +23,9 @@ cd summer-sample
 mvn clean package
 
 vim /usr/share/maven/conf/settins.xml
-# 添加如下内容：
-#<mirror>
-#	<id>nexus</id>
-#	<mirrorOf>*</mirrorOf>
-#	<url>http://121.40.194.178:8081/nexus/content/groups/public</url>
-#</mirror>
+添加如下内容：
+<mirror>
+	<id>nexus</id>
+	<mirrorOf>*</mirrorOf>
+	<url>http://121.40.194.178:8081/nexus/content/groups/public</url>
+</mirror>
