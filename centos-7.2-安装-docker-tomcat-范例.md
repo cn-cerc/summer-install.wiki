@@ -27,7 +27,7 @@ cd summer-sample
 
 mvn clean package
 
-vim /usr/share/maven/conf/settins.xml
+vim /usr/share/maven/conf/settings.xml
 
 添加如下内容：
 <mirror>
