@@ -1,0 +1,56 @@
+```
+upstream host-master{
+    server 127.0.0.1:8101;
+    server 127.0.0.1:8102;
+}
+
+server {
+    listen 80;
+    server_name www.example.com;
+
+    keepalive_timeout 90;
+
+    location / {
+        proxy_read_timeout 90;
+        proxy_set_header        X-Real-IP       $remote_addr;
+        proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_pass http://host-master/;
+    }、
+     # http 重定向到 https
+#    rewrite ^(.*)$  https://$host$1 permanent;
+}
+
+server {
+    listen 443 ssl;
+    server_name www.example.com;
+
+    ssl_certificate cert/diteng-site.pem;
+    ssl_certificate_key cert/diteng-site.key;
+
+    ssl_session_timeout 5m;
+    keepalive_timeout 90;
+
+    location / {
+        proxy_read_timeout 90;
+        
+        # 传递客户端IP
+        proxy_set_header        X-Real-IP       $remote_addr;
+        proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+        
+        # 传递真实域名
+        proxy_set_header Host $host;
+        
+        # 开启 websocket
+        proxy_http_version      1.1;
+        proxy_set_header        Upgrade $http_upgrade;
+        proxy_set_header        Connection "upgrade";
+
+	    # 限制文件大小
+        client_max_body_size    100m;
+        
+        # 反向代理地址
+        proxy_pass http://host-master/;
+    }
+}
+```
+
