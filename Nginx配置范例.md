@@ -15,9 +15,9 @@ server {
         proxy_set_header        X-Real-IP       $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_pass http://host-master/;
-    }、
-     # http 重定向到 https
-#    rewrite ^(.*)$  https://$host$1 permanent;
+    }
+    # http 重定向到 https
+    rewrite ^(.*)$  https://$host$1 permanent;
 }
 
 server {
