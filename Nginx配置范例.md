@@ -16,6 +16,7 @@ server {
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_pass http://host-master/;
     }
+
     # http 重定向到 https
     rewrite ^(.*)$  https://$host$1 permanent;
 }
@@ -45,7 +46,7 @@ server {
         proxy_set_header        Upgrade $http_upgrade;
         proxy_set_header        Connection "upgrade";
 
-	    # 限制文件大小
+	# 限制文件大小
         client_max_body_size    100m;
         
         # 反向代理地址
