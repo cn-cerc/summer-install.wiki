@@ -1,7 +1,7 @@
 请根据实际情况，选择合适的配置
 
 ```
-upstream host-master{
+upstream host-local{
     server 127.0.0.1:8101;
     server 127.0.0.1:8102;
 }
@@ -14,9 +14,24 @@ server {
 
     location / {
         proxy_read_timeout 90;
+
+        # 传递客户端IP
         proxy_set_header        X-Real-IP       $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_pass http://host-master/;
+        
+        # 传递真实域名
+        proxy_set_header Host $host;
+
+        # 开启 websocket
+        proxy_http_version      1.1;
+        proxy_set_header        Upgrade $http_upgrade;
+        proxy_set_header        Connection "upgrade";
+
+        # 限制文件大小
+        client_max_body_size    100m;
+        
+        # 反向代理地址
+        proxy_pass http://host-local/;
     }
 
     # http 重定向到 https
@@ -35,24 +50,24 @@ server {
 
     location / {
         proxy_read_timeout 90;
-        
+
         # 传递客户端IP
         proxy_set_header        X-Real-IP       $remote_addr;
         proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
         
         # 传递真实域名
         proxy_set_header Host $host;
-        
+
         # 开启 websocket
         proxy_http_version      1.1;
         proxy_set_header        Upgrade $http_upgrade;
         proxy_set_header        Connection "upgrade";
 
-	# 限制文件大小
+        # 限制文件大小
         client_max_body_size    100m;
         
         # 反向代理地址
-        proxy_pass http://host-master/;
+        proxy_pass http://host-local/;
     }
 }
 ```
