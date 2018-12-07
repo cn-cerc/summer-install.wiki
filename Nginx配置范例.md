@@ -42,7 +42,7 @@ server {
     listen 443 ssl;
     server_name www.example.com;
 
-    ssl_certificate cert/example-com.pem;
+    ssl_certificate     cert/example-com.pem;
     ssl_certificate_key cert/example-com.key;
 
     ssl_session_timeout 5m;
