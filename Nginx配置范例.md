@@ -1,7 +1,7 @@
 请根据实际情况，选择合适的配置
 
 ```
-upstream host-local{
+upstream host_local{
     server 127.0.0.1:8101;
     server 127.0.0.1:8102;
 }
@@ -31,7 +31,7 @@ server {
         client_max_body_size    100m;
         
         # 反向代理地址
-        proxy_pass http://host-local/;
+        proxy_pass http://host_local/;
     }
 
     # http 重定向到 https
@@ -67,7 +67,7 @@ server {
         client_max_body_size    100m;
         
         # 反向代理地址
-        proxy_pass http://host-local/;
+        proxy_pass http://host_local/;
     }
 }
 ```
