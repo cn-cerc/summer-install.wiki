@@ -11,6 +11,8 @@ server.rmi.ssl.disable=true
 server_port=4000
 server.rmi.port=4000
 remote_hosts=127.0.0.1
-```
+
 防火墙打开4000
+
+```
 
