@@ -5,6 +5,7 @@ window 2008 64x
 
 master:
 remote_hosts=192.168.1.81:4000,192.168.1.82:4000
+server.rmi.ssl.disable=true
 
 savle:
 server.rmi.ssl.disable=true
