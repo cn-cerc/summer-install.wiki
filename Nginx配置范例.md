@@ -1,6 +1,6 @@
 请根据实际情况，选择合适的配置
 
-# 配置范例和说明已迁移到 https://github.com/cn-cerc/summer-install/tree/develop/nginx
+配置范例和说明已迁移到 [nginx](https://github.com/cn-cerc/summer-install/tree/develop/nginx)
 
 ```
 upstream host_local{
